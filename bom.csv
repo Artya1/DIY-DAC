@@ -1,0 +1,13 @@
+item,part,qty,approx_unit_cost_usd,source,notes
+Controller,Raspberry Pi Pico 2 (RP2350),1,5,,Runs DSPi firmware (USB audio / EQ / volume). Price approximate.
+DAC module,ES9039Q2M module (XF-AUDIO or RodRain),1,45,,Confirm I2S input format matches DSPi left-justified 32-bit output. Price approximate.
+Headphone amp,Lusya TPA6120A2 headphone amp board,1,25,,May need dual AC supply. Check IEM hiss with pot full up. Price approximate.
+USB isolator,ADuM3160 USB isolator module,1,10,,Between USB-C input and Pico. Price approximate.
+TOSLINK receiver,TORX141 (or equivalent) optical receiver,1,5,,Check sourcing and 3.3 V compatibility. How S/PDIF is decoded and fed into the chain is still open. Price approximate.
+USB input,USB-C panel jack / breakout,1,3,,Price approximate.
+Line output,RCA jack pair (panel mount),1,4,,To Fosi BT20A Pro. Price approximate.
+Headphone out,6.35 mm stereo jack (panel mount),1,3,,Parallel with 3.5 mm. Price approximate.
+Headphone out,3.5 mm stereo jack (panel mount),1,2,,Parallel with 6.35 mm. Price approximate.
+Power,Power supply for amp + Pico (TBD),1,,,Type depends on Lusya amp requirement (possibly dual AC). Power Pico from box supply not only PC USB.
+Enclosure,Enclosure (TBD),1,,,
+Misc,Wire / connectors / standoffs,1,,,
