@@ -3,8 +3,7 @@ Raspberry Pi Pico 2 (RP2350),Controller: DSPi firmware for USB audio / EQ / volu
 ES9039Q2M or ES9038Q2M DAC module (XF-AUDIO or RodRain),DAC,45,,planned
 Lusya TPA6120A2 headphone amp board,Headphone amp,25,,planned
 ADuM3160 USB isolator module,USB isolation between USB-C input and Pico,10,,planned
-TORX141 (or equivalent) optical receiver,TOSLINK input,5,,planned
-S/PDIF receiver module (e.g. DIR9001 or WM8805),Decode TOSLINK to I2S (needed unless firmware handles S/PDIF),10,,to confirm
+Everlight PLR135/T10 optical receiver (3.3 V supply; TORX141 also OK but obsolete),TOSLINK input direct to Pico GPIO 5 (DSPi decodes S/PDIF),2,,planned
 USB-C panel jack / breakout,USB input,3,,planned
 RCA jack pair (panel mount),Line out to Fosi BT20A Pro,4,,planned
 6.35 mm stereo jack (panel mount),Headphone out (parallel with 3.5 mm),3,,planned

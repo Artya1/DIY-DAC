@@ -77,3 +77,24 @@ Each entry: date, decision, alternatives considered, rationale.
 **Rationale:** Allowing ES9038Q2M widens module choice and can lower cost. A clean PSU matters more for noise than chip choice at this level.
 
 **Status:** Estimated BOM is ~$157 for required items, ~$7 over target (~$147 if a separate S/PDIF receiver turns out not to be needed). Levers: ES9038Q2M module, cheaper enclosure, simpler PSU if the Lusya amp runs from single DC.
+
+_Update 2026-12-13: TOSLINK decided (see below). Estimate now ~$144._
+
+---
+
+## 2026-12-13: TOSLINK input decoded by DSPi
+
+**Decision:** Decode TOSLINK in DSPi on the Pico 2. Optical receiver output goes straight to Pico GPIO 5 (DSPi S/PDIF input 1). No separate S/PDIF receiver module. Optical receiver: Everlight PLR135/T10, powered from 3.3 V.
+
+**Alternatives:**
+- WM8805 / DIR9001 / AK4113 receiver module (~$10) feeding DSPi's I2S slave input. Works and keeps EQ, but adds cost and wiring for no gain. Kept as fallback if DSPi S/PDIF input misbehaves.
+- Toshiba TORX141: 3.3 V part (2.7 to 3.6 V, 15 Mb/s), fine electrically, but Toshiba TOSLINK parts are going obsolete.
+
+**Rationale:**
+- DSPi supports S/PDIF input: stereo 24-bit at 44.1/48/96 kHz, with the same per-input preamp, 10-band PEQ and volume as USB. Input switching is done in DSPi Console. DSPi follows the source clock by trimming its PLL (no resampling).
+- PLR135/T10 is in production, runs 2.4 to 5.5 V, 16 Mb/s.
+- BOM drops ~$13 (receiver module $10 removed, optical receiver $5 to $2): ~$157 to ~$144, under the $150 target.
+
+**Constraints:**
+- No 88.2/176.4/192 kHz over TOSLINK. Cap MPD output on the Pi 5 at 96 kHz.
+- Power the optical receiver from 3.3 V only. Pico GPIOs are not 5 V tolerant.
