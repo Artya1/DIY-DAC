@@ -61,3 +61,19 @@ Each entry: date, decision, alternatives considered, rationale.
 - STM32: USB audio would be DIY.
 
 **Rationale:** Pico 2 + DSPi is the only option that covers USB audio, EQ and volume out of the box at low cost.
+
+---
+
+## 2026-12-13: Budget and I/O requirements
+
+**Decision:**
+- Budget target ~$150 total for build 1.
+- DAC board can be ES9038Q2M or ES9039Q2M.
+- Required I/O: USB-C in, TOSLINK in, RCA out, 3.5 mm + 6.35 mm headphone out. 4.4 mm balanced is optional (build 2).
+- No sub out on the DAC. The sub keeps running from the Fosi BT20A Pro pre-out.
+- BOM includes a dedicated clean PSU line.
+- Max two builds: module prototype, then carrier PCB.
+
+**Rationale:** Allowing ES9038Q2M widens module choice and can lower cost. A clean PSU matters more for noise than chip choice at this level.
+
+**Status:** Current approximate BOM is ~$192, over the $150 target by ~$40. Main levers: ES9038Q2M module, cheaper enclosure, simpler PSU if the Lusya amp runs from single DC.
