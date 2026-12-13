@@ -127,3 +127,15 @@ _Update 2026-12-13: TOSLINK decided (see below). Estimate now ~$144._
 **Open risks:**
 - IEM hiss from the Lusya board. Fix: lower its gain resistors.
 - XF-AUDIO board needs a ~1.5 A 12 V supply per a buyer review; size the DC supply for it.
+
+---
+
+## 2026-12-13: Optional front-panel OLED
+
+**Decision:** Add a 0.91" SSD1306 128x32 I2C OLED as an optional BOM line, $2.33 ([listing](https://www.aliexpress.us/item/3256806851980220.html), 4K+ sold, 4.9 stars). Shows input, volume and sample rate. Runs from the Pico's 3.3 V on 2 I2C pins. Keep its wiring away from the DAC's analog side.
+
+**Alternatives:** 0.96" SSD1306 128x64 (~$3): more room (EQ preset, level bar) but a squarer cutout.
+
+**Rationale:** Cheap, low power, fits a thin front-panel slot. SSD1306 modules are commodity parts with no single original maker, so the pick is the listing with the most sales and the best rating. Display firmware is written by the user by hand.
+
+**Budget:** required items ~$153; with the optional display ~$155.
