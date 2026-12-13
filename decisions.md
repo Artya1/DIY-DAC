@@ -76,4 +76,4 @@ Each entry: date, decision, alternatives considered, rationale.
 
 **Rationale:** Allowing ES9038Q2M widens module choice and can lower cost. A clean PSU matters more for noise than chip choice at this level.
 
-**Status:** Current approximate BOM is ~$192, over the $150 target by ~$40. Main levers: ES9038Q2M module, cheaper enclosure, simpler PSU if the Lusya amp runs from single DC.
+**Status:** Estimated BOM is ~$157 for required items, ~$7 over target (~$147 if a separate S/PDIF receiver turns out not to be needed). Levers: ES9038Q2M module, cheaper enclosure, simpler PSU if the Lusya amp runs from single DC.
