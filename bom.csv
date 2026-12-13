@@ -1,14 +1,15 @@
 part,role,price,link,status
 Raspberry Pi Pico 2 (RP2350),Controller: DSPi firmware for USB audio / EQ / volume,5,,planned
-ES9039Q2M or ES9038Q2M DAC module (XF-AUDIO or RodRain),DAC,45,,planned
-Lusya TPA6120A2 headphone amp board,Headphone amp,25,,planned
+XF-AUDIO ES9039Q2M DAC board (I2S/optical/coax in; RCA + 3.5 mm out; 12 V DC; socketed op-amps),DAC (I2S from Pico),43.69,https://www.aliexpress.us/item/3256811429556088.html,selected
+Lusya TPA6120A2 headphone amp board (finished; official LusyaTechnology Store),Headphone amp (needs dual 12-20 V AC),37.07,https://www.aliexpress.us/item/2251832704174985.html,selected
 ADuM3160 USB isolator module,USB isolation between USB-C input and Pico,10,,planned
 Everlight PLR135/T10 optical receiver (3.3 V supply; TORX141 also OK but obsolete),TOSLINK input direct to Pico GPIO 5 (DSPi decodes S/PDIF),2,,planned
 USB-C panel jack / breakout,USB input,3,,planned
 RCA jack pair (panel mount),Line out to Fosi BT20A Pro,4,,planned
 6.35 mm stereo jack (panel mount),Headphone out (parallel with 3.5 mm),3,,planned
 3.5 mm stereo jack (panel mount),Headphone out (parallel with 6.35 mm),2,,planned
-Clean PSU (low-noise linear; LT3045-class regulators),Power for DAC + Pico + amp,25,,planned
-Aluminium enclosure,Enclosure,15,,planned
+YHDC PTC10 toroidal transformer 10VA (2x115V primary; 15Vx2 secondary),Dedicated AC supply for Lusya amp,18.13,https://www.aliexpress.us/item/2251832517103448.html,selected
+Clean DC supply (12 V adapter + LT3045-class post-regulator),Power for DAC board + Pico (amp is on the transformer),12,,to confirm
+Aluminium enclosure,Enclosure,8,,to confirm
 Wire / connectors / standoffs,Misc,5,,planned
 4.4 mm balanced jack,Optional balanced headphone out (build 2),,,optional

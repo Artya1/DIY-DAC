@@ -98,3 +98,32 @@ _Update 2026-12-13: TOSLINK decided (see below). Estimate now ~$144._
 **Constraints:**
 - No 88.2/176.4/192 kHz over TOSLINK. Cap MPD output on the Pi 5 at 96 kHz.
 - Power the optical receiver from 3.3 V only. Pico GPIOs are not 5 V tolerant.
+
+---
+
+## 2026-12-13: DAC board, headphone amp and amp transformer
+
+**Decision:**
+- DAC: XF-AUDIO ES9039Q2M board, $43.69 ([listing](https://www.aliexpress.us/item/3256811429556088.html), sold by HIFI Cowboy Store). Fed by I2S from the Pico. It has its own oscillator and MCU, so DSPi does not need to configure it. RCA out to the Fosi. Powered from 12 V DC (reviewer reports it needs ~1.5 A). Op-amps are socketed.
+- Headphone amp: Lusya TPA6120A2, finished board, $37.07, from the official LusyaTechnology Store ([listing](https://www.aliexpress.us/item/2251832704174985.html)). Single-ended only. 4.4 mm balanced stays deferred to build 2.
+- Amp power: YHDC PTC10 toroid, 10VA, 2x115V primary, 15Vx2 secondary, $18.13, from the official YHDC Store ([listing](https://www.aliexpress.us/item/2251832517103448.html)). The Lusya listing specifies dual 12-20 V AC, 10-30 W toroid, on its own winding.
+- Policy: buy from the manufacturer's own store where one exists. XF-AUDIO has no AliExpress store of its own; the HIFI Cowboy listing is the genuine XF-AUDIO board (name on silkscreen, 91 sold, 4.9 stars).
+
+**Alternatives:**
+- ES9038Q2M board: same price band, 129 vs 130 dB DNR on paper. No reason to take the older chip.
+- TZT ES9039Q2M (OPA1642+OPA1612, 5-9 V, $31.88 + $7.13 shipping): reseller with 0 sales and 3.5 mm out only. Rejected.
+- ES9039Q2M "I2C soft control" boards ($82+): DSPi will not configure the DAC over I2C. Rejected.
+- 4-layer OPA1612 dual-rail board ($54-123): needs 5 V plus +-12 V, about +$20. Rejected for build 1.
+- UNISIAN TPA6120A2 ($12.86): would bring the BOM to ~$149, but has 1 review. Rejected by user in favour of original-brand parts.
+- YHDC PTC25 (25VA, $22.36): more than the amp needs.
+
+**Rationale:**
+- DSPi I2S output checked in its PIO source (`audio_i2s_clkout.pio`): standard I2S timing, 64fs BCK, 24-bit data MSB-aligned in 32-bit slots. "Left-justified" in the README refers to bit alignment in the slot, not LJ timing. Any I2S-input DAC works. Rates: 44.1/48/96 kHz.
+- Every TPA6120A2 board found needs dual AC, so a transformer is unavoidable with this amp. It powers the amp only; the DAC and Pico run from a separate clean DC supply.
+- ES9039Q2M (130 dB DNR, -120 dB THD+N chip spec) vs Audioengine D1 ~92 dB SINAD: the board's output stage and supply decide the real number. No independent measurements of this board were found. Measure build 1.
+
+**Budget:** BOM now ~$153 with PSU-DC at $12 and enclosure at $8 (both targets, to confirm in the PSU/enclosure work). Levers: Lusya DIY kit instead of finished (-$3.61), app pricing on AliExpress.
+
+**Open risks:**
+- IEM hiss from the Lusya board. Fix: lower its gain resistors.
+- XF-AUDIO board needs a ~1.5 A 12 V supply per a buyer review; size the DC supply for it.
