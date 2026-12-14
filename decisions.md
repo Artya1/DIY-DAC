@@ -156,4 +156,6 @@ _Update 2026-12-13: TOSLINK decided (see below). Estimate now ~$144._
 
 **Rationale:** OPA1612 is ~1.1 nV/rtHz with very low distortion, and it's the part used on the better ES9039Q2M boards. The expected gain is a lower noise floor, which helps with IEMs. The size of the gain on this board is unproven until measured.
 
-**Budget:** required ~$153; with optional OLED and op-amp ~$164.
+**Budget:** required ~$153; with optional OLED and op-amp ~$170.
+
+_Update 2026-12-14: sourcing checked. Cheapest genuine route is DigiKey: OPA1612AIDR $7.84 (12.8k in stock) + Chip Quik PA0001C adapter $6.49, USPS Ground Advantage $4.99 per shipment. TI.com is $6.76 but has no adapter. Put other small parts on the same DigiKey order to pay shipping once._
