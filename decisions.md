@@ -139,3 +139,21 @@ _Update 2026-12-13: TOSLINK decided (see below). Estimate now ~$144._
 **Rationale:** Cheap, low power, fits a thin front-panel slot. SSD1306 modules are commodity parts with no single original maker, so the pick is the listing with the most sales and the best rating. Display firmware is written by the user by hand.
 
 **Budget:** required items ~$153; with the optional display ~$155.
+
+---
+
+## 2026-12-14: Op-amp upgrade for the DAC board
+
+**Decision:** Add an OPA1612 (TI) on a SOIC-8 to DIP-8 adapter as an optional BOM line (~$9: ~$7.40 part + ~$1.50 adapter, plus distributor shipping unless combined with other DigiKey/Mouser parts). It replaces the stock dual op-amp in the XF-AUDIO board's DIP-8 socket.
+
+**Plan:** Measure the board with the stock op-amp first, then swap and measure again, so the change is shown by data rather than assumed.
+
+**Alternatives:**
+- OPA2134PA (DIP-8, ~$9, no adapter): higher voltage noise (~8 nV/rtHz) than the NE5532 it replaces (~5 nV/rtHz). Not a clear upgrade.
+- LME49720NA (DIP-8): discontinued.
+- MUSES02/03: expensive, and its value is subjective.
+- Op-amps from AliExpress/eBay: high risk of fakes. Buy from TI, DigiKey or Mouser only.
+
+**Rationale:** OPA1612 is ~1.1 nV/rtHz with very low distortion, and it's the part used on the better ES9039Q2M boards. The expected gain is a lower noise floor, which helps with IEMs. The size of the gain on this board is unproven until measured.
+
+**Budget:** required ~$153; with optional OLED and op-amp ~$164.

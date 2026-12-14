@@ -14,3 +14,4 @@ Aluminium enclosure,Enclosure,8,,to confirm
 Wire / connectors / standoffs,Misc,5,,planned
 4.4 mm balanced jack,Optional balanced headphone out (build 2),,,optional
 0.91" SSD1306 OLED 128x32 I2C (3.3 V),Optional front-panel status display (input / volume / sample rate),2.33,https://www.aliexpress.us/item/3256806851980220.html,optional
+OPA1612 dual op-amp (TI; buy from TI.com / DigiKey / Mouser only) + SOIC-8 to DIP-8 adapter,Upgrade for XF-AUDIO socketed op-amp; fit after baseline measurement,9,https://www.digikey.com/en/products/detail/texas-instruments/OPA1612AIDR/2232385,optional
