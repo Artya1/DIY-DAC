@@ -6,17 +6,22 @@ Personal-use DAC + headphone amp that measures and sounds better than the Audioe
 ## Budget
 ~$150 total for build 1. Flag the BOM if it goes over.
 
+## Power and noise
+- One power cable for the whole box, USB-C preferred. No external power brick. (The PC's USB data cable is separate.)
+- No audible hiss or coil whine, from the speakers, the headphones or the box itself. A part that causes it does not stay.
+- Power is split before the DAC board, not taken from the DAC board's power jack.
+
 ## Builds
 Max two:
-1. Module prototype (off-the-shelf modules wired together).
+1. Module prototype (off-the-shelf modules wired together), built in four tested stages (see decisions.md).
 2. Carrier PCB hosting the same modules.
 
 ## Core parts
-- Controller: Raspberry Pi Pico 2 + DSPi firmware (USB audio, EQ, volume).
-- DAC board: ES9038Q2M or ES9039Q2M.
-- Headphone amp: Lusya TPA6120A2.
-- USB isolation: ADuM3160.
-- Clean (low-noise) PSU as its own BOM line.
+- Controller: Raspberry Pi Pico 2 W + DSPi firmware (USB audio, EQ, volume).
+- DAC board: XF-AUDIO ES9039Q2M.
+- Headphone amp: TPA6120A2 board, model not decided (CIRMECH WM-004 or Lusya).
+- USB isolation: USB isolator stick between the PC and the Pico.
+- Power: the user's own USB-C charger (9 V or 12 V, 18 W or more) through a plug-in adapter.
 
 ## I/O
 | Type | Connector | Required |

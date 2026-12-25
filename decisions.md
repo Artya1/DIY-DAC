@@ -84,6 +84,8 @@ _Update 2026-12-13: TOSLINK decided (see below). Estimate now ~$144._
 
 ## 2026-12-13: TOSLINK input decoded by DSPi
 
+_Update 2026-12-23: decoding in DSPi still stands. The PLR135/T10 is no longer made; see the receiver entry of 2026-12-23._
+
 **Decision:** Decode TOSLINK in DSPi on the Pico 2. Optical receiver output goes straight to Pico GPIO 5 (DSPi S/PDIF input 1). No separate S/PDIF receiver module. Optical receiver: Everlight PLR135/T10, powered from 3.3 V.
 
 **Alternatives:**
@@ -102,6 +104,8 @@ _Update 2026-12-13: TOSLINK decided (see below). Estimate now ~$144._
 ---
 
 ## 2026-12-13: DAC board, headphone amp and amp transformer
+
+_Update 2026-12-23: the DAC board stands. The Lusya amp and its transformer are open again, and the budget below is out of date. See the 2026-12-23 entries._
 
 **Decision:**
 - DAC: XF-AUDIO ES9039Q2M board, $43.69 ([listing](https://www.aliexpress.us/item/3256811429556088.html), sold by HIFI Cowboy Store). Fed by I2S from the Pico. It has its own oscillator and MCU, so DSPi does not need to configure it. RCA out to the Fosi. Powered from 12 V DC (reviewer reports it needs ~1.5 A). Op-amps are socketed.
@@ -159,3 +163,93 @@ _Update 2026-12-13: TOSLINK decided (see below). Estimate now ~$144._
 **Budget:** required ~$153; with optional OLED and op-amp ~$170.
 
 _Update 2026-12-14: sourcing checked. Cheapest genuine route is DigiKey: OPA1612AIDR $7.84 (12.8k in stock) + Chip Quik PA0001C adapter $6.49, USPS Ground Advantage $4.99 per shipment. TI.com is $6.76 but has no adapter. Put other small parts on the same DigiKey order to pay shipping once._
+
+---
+
+## 2026-12-23: One USB-C power cable
+
+**Decision:** The build runs from a single power cable, USB-C. A small plug-in adapter asks the user's own USB-C charger for 12 V (Adafruit 6032) or 9 V (Adafruit 6031) and plugs into the DAC board's power jack. PC audio still uses its own USB data cable.
+
+**Alternatives:**
+- External 12 V brick (Mean Well GST25A12): rejected by the user, who wants one cable.
+- Mains inlet with a supply inside the box: works, but puts wall voltage in the box and raises the cost.
+- Adafruit 5991 USB-C power board ($9.95): does more than this build needs.
+
+**Rationale:** The DAC board accepts 9 to 12 V and has its own regulator, so nothing else is needed for the DAC. This replaces the "12 V adapter + LT3045" BOM line.
+
+**Constraint:** The charger must list 9 V or 12 V at 18 W or more. Its label has not been checked yet. The adapter does not filter anything, so the power is only as clean as the charger.
+
+---
+
+## 2026-12-23: Build 1 in four stages, each with a test
+
+**Decision:** Buy and build in stages. Buy the next stage only after the current one passes.
+
+| Stage | Adds | Go on if |
+|---|---|---|
+| 1 | Pico + DAC board on the desk, into the Fosi | Silent when paused, and preferred to the D1 at matched volume |
+| 2 | USB isolator, EQ on optical | Silent with the PC connected, EQ works on both inputs |
+| 3 | Headphone amp | Silent on IEMs, and better than the D1's headphone jack |
+| 4 | Metal case, 6.35 mm jack, USB-C data socket, input button | Finished |
+
+**Rationale:** The earlier plan bought parts for the whole box before any of it was proven. Stopping early still leaves a working DAC with EQ.
+
+**Reference:** [DAC build plan](https://claude.ai/artifact/VRMPPNkYFFxTKNCcoyh9AY) has the wiring drawings and steps (private link). Its stage 3 drawing still shows the amp's power soldered to the DAC board's jack, which the 2026-12-24 entry below replaces.
+
+**Status:** The user started on stage 1. Parts for stages 2 to 4 are the working plan and get confirmed before each order.
+
+---
+
+## 2026-12-23: Optical receiver replaced
+
+**Decision:** Use the optical jack already on the DAC board and wire its signal pin to Pico GPIO 5 (pin 7). DSPi still does the decoding.
+
+**Condition:** Measure the jack's supply in stage 2 first. At about 3.3 V, wire it. At 5 V, do not connect it, because that can damage the Pico. Use a separate Cliff FCR684208R receiver ($7.83) instead.
+
+**Rationale:** The Everlight PLR135/T10 is no longer made.
+
+---
+
+## 2026-12-23: OPEN: headphone amp
+
+**Status:** Not decided. Nothing for the amp should be ordered until stage 1 passes.
+
+| | A: CIRMECH WM-004 | B: Lusya |
+|---|---|---|
+| Chip | TPA6120A2 | TPA6120A2 |
+| Power | Same USB-C cable, through a +/-15 V converter board | Own wall cord and transformer |
+| Amp + its power part | $10.02 | $55.20 |
+| Full build | about $136 to $149 | at least $175 |
+| Main risk | Hiss or whine from the converter; linked store has 3 reviews, which breaks the official-store rule | Over budget, breaks the one-cable requirement, mains wiring in the box, needs a bigger case |
+
+**Why the Lusya is in question:** it is sold for a transformer. A builder's report on what looks like the same kit shows 15 V regulators, which need about 18 V going in. Not confirmed with Lusya.
+
+**Before ordering A:** check CIRMECH's own store again for the finished board (it was sold out on 2026-12-23). Do not buy the kit version, which needs hot-air soldering.
+
+---
+
+## 2026-12-24: Silence is a main requirement
+
+**Decision:** No audible hiss or coil whine. A part that causes either does not stay in the build. This is pass/fail in the stage 1 and stage 3 tests.
+
+**Consequence:** The charger is the risk in stage 1 (first fix: try another charger). The +/-15 V converter is the risk in stage 3. One cable, about $150 and guaranteed silence cannot all be promised together; the tests decide.
+
+---
+
+## 2026-12-24: Split power before the DAC board
+
+**Decision:** The amp's power is split off before the DAC board, not taken from wires soldered to the DAC board's power jack.
+
+**Rationale:** The amp's power no longer depends on the DAC board, so the DAC can be swapped or returned without touching it. Both still share one charger, so this does not change the noise.
+
+**Open:** the parts. Proposed for amp A: Adafruit 1351 splitter cable ($2.95) + Adafruit 368 screw-terminal socket ($2.00).
+
+---
+
+## 2026-12-24: Controller is a Pico 2 W
+
+**Decision:** Use the Pico 2 W the user now has, instead of the plain Pico 2.
+
+**Rationale:** Same RP2350 chip and pin layout. The DSPi page does not name the 2 W, so DSPi running on it is expected but not tested. The `DSPi-RP2350` file is the one to load. The onboard light may stay off.
+
+**To check:** whether the board has header pins. Without them, a header has to be soldered on for the jumper wires.

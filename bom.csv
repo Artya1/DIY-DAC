@@ -1,17 +1,29 @@
 part,role,price,link,status
-Raspberry Pi Pico 2 (RP2350),Controller: DSPi firmware for USB audio / EQ / volume,5,,planned
-XF-AUDIO ES9039Q2M DAC board (I2S/optical/coax in; RCA + 3.5 mm out; 12 V DC; socketed op-amps),DAC (I2S from Pico),43.69,https://www.aliexpress.us/item/3256811429556088.html,selected
-Lusya TPA6120A2 headphone amp board (finished; official LusyaTechnology Store),Headphone amp (needs dual 12-20 V AC),37.07,https://www.aliexpress.us/item/2251832704174985.html,selected
-ADuM3160 USB isolator module,USB isolation between USB-C input and Pico,10,,planned
-Everlight PLR135/T10 optical receiver (3.3 V supply; TORX141 also OK but obsolete),TOSLINK input direct to Pico GPIO 5 (DSPi decodes S/PDIF),2,,planned
-USB-C panel jack / breakout,USB input,3,,planned
-RCA jack pair (panel mount),Line out to Fosi BT20A Pro,4,,planned
-6.35 mm stereo jack (panel mount),Headphone out (parallel with 3.5 mm),3,,planned
-3.5 mm stereo jack (panel mount),Headphone out (parallel with 6.35 mm),2,,planned
-YHDC PTC10 toroidal transformer 10VA (2x115V primary; 15Vx2 secondary),Dedicated AC supply for Lusya amp,18.13,https://www.aliexpress.us/item/2251832517103448.html,selected
-Clean DC supply (12 V adapter + LT3045-class post-regulator),Power for DAC board + Pico (amp is on the transformer),12,,to confirm
-Aluminium enclosure,Enclosure,8,,to confirm
-Wire / connectors / standoffs,Misc,5,,planned
+Raspberry Pi Pico 2 W (RP2350),Controller: DSPi firmware for USB audio / EQ / volume,6.00,,have (price is the plan's Pico 2 estimate; DSPi on the 2 W not tested yet)
+XF-AUDIO ES9039Q2M DAC board (I2S/optical/coax in; RCA + 3.5 mm out; 9 to 12 V DC; socketed op-amps),DAC (I2S from Pico); its RCA and optical jacks are the box's RCA out and TOSLINK in,43.49,https://www.aliexpress.us/item/3256811429556088.html,stage 1: order not confirmed
+Adafruit 6032 USB-C to 12 V adapter,Power: asks the USB-C charger for 12 V and plugs into the DAC board,2.25,https://www.digikey.com/en/products/detail/adafruit-industries-llc/6032/25589358,stage 1: order not confirmed
+Adafruit 6031 USB-C to 9 V adapter,Power: same job if the charger has no 12 V (only one of the two is used),2.25,https://www.digikey.com/en/products/detail/adafruit-industries-llc/6031/25589353,stage 1: order not confirmed
+Jumper wires (Adafruit 1950),Four of them join the Pico to the DAC board,1.95,https://www.digikey.com/en/products/detail/adafruit-industries-llc/1950/6827084,stage 1: order not confirmed
+DigiKey shipping (stage 1 order),Shipping,4.99,,stage 1: order not confirmed
+USB isolator stick,Stops PC electrical noise; sits between the PC and the Pico's USB cable,5.65,https://www.aliexpress.us/item/3256802773510544.html,planned: stage 2
+Cliff FCR684208R optical receiver,TOSLINK input to the Pico; only if the DAC board's own optical jack runs at 5 V,7.83,https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FCR684208R/19109855,only if needed: stage 2 test decides
+CIRMECH WM-004 TPA6120A2 amp board (option Finished; not the kit),"Headphone amp, candidate A: runs from the USB-C supply",6.73,https://www.aliexpress.us/item/3256803542006380.html,undecided: stage 3
++/-15 V converter board (option 15V with Pin),Power for candidate A only; main risk for hiss or whine,3.29,https://www.aliexpress.us/item/3256808372526937.html,undecided: stage 3 (candidate A)
+10 ohm 1 W resistor x2 (Stackpole ASRM1JA10R0),Noise filter between the +/-15 V board and amp; candidate A only,1.14,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/ASRM1JA10R0/4834407,undecided: hold until stage 1 passes (candidate A)
+2.2 ohm resistor + 470 uF capacitor (Panasonic EEU-FR1E471),Spare noise filter for the +/-15 V board; candidate A only,1.27,https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FR1E471/2433553,undecided: hold until stage 1 passes (candidate A)
+Adafruit 1351 2-way DC splitter cable,Splits power before the DAC board; candidate A only,2.95,https://www.digikey.com/en/products/detail/adafruit-industries-llc/1351/5268473,undecided: hold until stage 1 passes (candidate A)
+Adafruit 368 DC socket with screw terminals,Connects the splitter's second plug to the +/-15 V board; candidate A only,2.00,https://www.digikey.com/en/products/detail/adafruit-industries-llc/368/5629434,undecided: hold until stage 1 passes (candidate A)
+DigiKey shipping (held stage 3 parts),Shipping for the four held lines above,4.99,,undecided: only if ordered separately (candidate A)
+Lusya TPA6120A2 headphone amp board (finished; official LusyaTechnology Store),"Headphone amp, candidate B: needs dual 12-20 V AC, so a wall cord and transformer",37.07,https://www.aliexpress.us/item/2251832704174985.html,undecided: stage 3 (candidate B)
+YHDC PTC10 toroidal transformer 10VA (2x115V primary; 15Vx2 secondary),AC supply for candidate B only,18.13,https://www.aliexpress.us/item/2251832517103448.html,undecided: stage 3 (candidate B)
+Aluminium case (108 x 42 x 130 mm inside),Enclosure; price includes $11.90 shipping; too small for the Lusya,26.15,https://www.aliexpress.us/item/3256808975510857.html,planned: stage 4 (order last)
+6.35 mm stereo jack (Switchcraft 112BX),"Headphone out, parallel with the amp's 3.5 mm jack",4.61,https://www.digikey.com/en/products/detail/switchcraft-inc/112BX/1217816,planned: stage 4
+USB-C panel socket (Adafruit 4056),USB data input on the back panel,4.95,https://www.digikey.com/en/products/detail/adafruit-industries-llc/4056/9997694,planned: stage 4
+5 V regulator (Recom R-78E5.0-0.5),Powers the Pico from the box when the PC is off,3.76,https://www.digikey.com/en/products/detail/recom-power/R-78E5-0-0-5/2834904,planned: stage 4
+Diode (1N5817),Stops USB power flowing back into the box,0.67,https://www.digikey.com/en/products/detail/onsemi/1N5817RLG/807250,planned: stage 4
+Push button (E-Switch PS1024ALBLK),Switches between USB and optical,1.66,https://www.digikey.com/en/products/detail/e-switch/PS1024ALBLK/46087,planned: stage 4
+Wire / standoffs / knob,Misc (estimate),5.00,,planned: stage 4
+DigiKey shipping (stage 4 order),Shipping,4.99,,planned: stage 4
 4.4 mm balanced jack,Optional balanced headphone out (build 2),,,optional
-0.91" SSD1306 OLED 128x32 I2C (3.3 V),Optional front-panel status display (input / volume / sample rate),2.33,https://www.aliexpress.us/item/3256806851980220.html,optional
+"0.91"" SSD1306 OLED 128x32 I2C (3.3 V)",Optional front-panel status display (input / volume / sample rate),2.33,https://www.aliexpress.us/item/3256806851980220.html,optional
 OPA1612AIDR dual op-amp (TI; DigiKey) + Chip Quik PA0001C SOIC-8 to DIP-8 adapter ($7.84 + $6.49),Upgrade for XF-AUDIO socketed op-amp; fit after baseline measurement,14.33,https://www.digikey.com/en/products/detail/texas-instruments/OPA1612AIDR/2232385,optional
