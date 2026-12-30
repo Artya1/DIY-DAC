@@ -272,3 +272,16 @@ _Update 2026-12-14: sourcing checked. Cheapest genuine route is DigiKey: OPA1612
 **Stage 2 brought forward:** the USB isolator ($5.65, AliExpress) goes in the same order, to save a second wait. This is an exception to buying each stage only after the last one passes. The separate optical receiver still waits for the stage 2 voltage test.
 
 **Open:** stages 3 and 4 still list DigiKey parts, and so does the optical receiver.
+
+---
+
+## 2026-12-30: Power cable rule: 9 V when the charger is unknown
+
+**Working pick (not ordered, user has not confirmed):** Buy the 12 V cable only if the charger's label lists 12 V. If it does not, or the label has not been read, buy the 9 V cable. Fixed-voltage cable only, not one with a button or switch for the voltage.
+
+**Rationale:**
+- USB-C PD chargers above 15 W have to offer 9 V. 12 V is optional ([Renesas](https://www.renesas.com/en/support/engineer-school/usb-power-delivery-02)). So 9 V is the safe pick for an 18 W or larger PD charger.
+- 12 V is still better where available: on 9 V the DAC's output stage has less headroom, and loud peaks may distort near full volume. Fix: keep DSPi's volume a few dB down.
+- Adjustable cables also offer 15 V and 20 V, which is above the DAC board's 9 to 12 V range.
+
+**Held until stage 1 passes:** splitter, screw-terminal socket, +/-15 V board, 5 V regulator. The splitter parts need a new source, because the picks so far are from DigiKey. Micro Center's 1-to-4 splitter (SKU 336271) showed no pickup or shipping on 2026-12-30.
