@@ -9,16 +9,15 @@ CIRMECH WM-004 TPA6120A2 amp board (option Finished; not the kit),"Headphone amp
 +/-15 V converter board (option 15V with Pin),Power for candidate A only; main risk for hiss or whine,3.29,https://www.aliexpress.us/item/3256808372526937.html,undecided: stage 3 (candidate A)
 10 ohm 1 W resistor x2 (Stackpole ASRM1JA10R0),Noise filter between the +/-15 V board and amp; candidate A only,1.14,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/ASRM1JA10R0/4834407,undecided: hold until stage 1 passes (candidate A)
 2.2 ohm resistor + 470 uF capacitor (Panasonic EEU-FR1E471),Spare noise filter for the +/-15 V board; candidate A only,1.27,https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FR1E471/2433553,undecided: hold until stage 1 passes (candidate A)
-Adafruit 1351 2-way DC splitter cable,Splits power before the DAC board; candidate A only,2.95,https://www.digikey.com/en/products/detail/adafruit-industries-llc/1351/5268473,undecided: hold until stage 1 passes (candidate A)
-Adafruit 368 DC socket with screw terminals,Connects the splitter's second plug to the +/-15 V board; candidate A only,2.00,https://www.digikey.com/en/products/detail/adafruit-industries-llc/368/5629434,undecided: hold until stage 1 passes (candidate A)
+DC splitter cable 5.5x2.1 mm (1 female to 2 male),"One plug to the DAC board, one to the power board; replaces Adafruit 1351",,https://www.aliexpress.us/item/3256803299960852.html,proposed: stage 1; listing price and seller not checked
+Multi-output power board (6 to 12 V barrel jack in; 5 V / 3.3 V / pass-through out),"Feeds the Pico 5 V now and the +/-15 V board later; replaces Adafruit 368 and the Recom 5 V regulator",2.45,https://www.aliexpress.us/item/3256806958232083.html,proposed: stage 1; price is PiShop's; AliExpress price and seller not checked
 DigiKey shipping (held stage 3 parts),Shipping for the four held lines above,4.99,,undecided: only if ordered separately (candidate A)
 Lusya TPA6120A2 headphone amp board (finished; official LusyaTechnology Store),"Headphone amp, candidate B: needs dual 12-20 V AC, so a wall cord and transformer",37.07,https://www.aliexpress.us/item/2251832704174985.html,undecided: stage 3 (candidate B)
 YHDC PTC10 toroidal transformer 10VA (2x115V primary; 15Vx2 secondary),AC supply for candidate B only,18.13,https://www.aliexpress.us/item/2251832517103448.html,undecided: stage 3 (candidate B)
 Aluminium case (108 x 42 x 130 mm inside),Enclosure; price includes $11.90 shipping; too small for the Lusya,26.15,https://www.aliexpress.us/item/3256808975510857.html,planned: stage 4 (order last)
 6.35 mm stereo jack (Switchcraft 112BX),"Headphone out, parallel with the amp's 3.5 mm jack",4.61,https://www.digikey.com/en/products/detail/switchcraft-inc/112BX/1217816,planned: stage 4
 USB-C panel socket (Adafruit 4056),USB data input on the back panel,4.95,https://www.digikey.com/en/products/detail/adafruit-industries-llc/4056/9997694,planned: stage 4
-5 V regulator (Recom R-78E5.0-0.5),Powers the Pico from the box when the PC is off,3.76,https://www.digikey.com/en/products/detail/recom-power/R-78E5-0-0-5/2834904,planned: stage 4
-Diode (1N5817),Stops USB power flowing back into the box,0.67,https://www.digikey.com/en/products/detail/onsemi/1N5817RLG/807250,planned: stage 4
+Diode (1N5817),Stops USB power flowing back into the box,0.67,https://www.digikey.com/en/products/detail/onsemi/1N5817RLG/807250,proposed: stage 1 (needed when USB and the power board are both connected); needs a non-DigiKey source
 Push button (E-Switch PS1024ALBLK),Switches between USB and optical,1.66,https://www.digikey.com/en/products/detail/e-switch/PS1024ALBLK/46087,planned: stage 4
 Wire / standoffs / knob,Misc (estimate),5.00,,planned: stage 4
 DigiKey shipping (stage 4 order),Shipping,4.99,,planned: stage 4

@@ -285,3 +285,23 @@ _Update 2026-12-14: sourcing checked. Cheapest genuine route is DigiKey: OPA1612
 - Adjustable cables also offer 15 V and 20 V, which is above the DAC board's 9 to 12 V range.
 
 **Held until stage 1 passes:** splitter, screw-terminal socket, +/-15 V board, 5 V regulator. The splitter parts need a new source, because the picks so far are from DigiKey. Micro Center's 1-to-4 splitter (SKU 336271) showed no pickup or shipping on 2026-12-30.
+
+---
+
+## 2026-12-30: One power board for the DAC, Pico and amp (PROPOSED)
+
+**Status:** The user asked for one power source feeding the DAC, Pico and amp. This is the proposal. Not confirmed, not ordered.
+
+**Proposal:** `charger -> USB-C power cable -> splitter -> DAC board` and `splitter -> power board -> Pico (5 V), later the +/-15 V board (pass-through pins)`.
+
+- Power board: the common "12 V to 3.3 V / 5 V / 12 V" module. 6 to 12 V in on a barrel jack; 5 V and 3.3 V out; one pin group is the input voltage passed straight through ([PiShop, $2.45](https://www.pishop.us/product/dc-dc-12v-to-3-3v-5v-12v-power-module-multi-output-voltage-conversion/)). Works on 9 V or 12 V.
+- It replaces the Adafruit 368 screw-terminal socket and the Recom 5 V regulator.
+- Pico: board 5 V -> 1N5817 diode (stripe toward the Pico) -> pin 39 (VSYS); GND -> pin 38. The diode allows USB and the board to be connected together. VSYS limit is 5.5 V, so never use the pass-through pins for the Pico.
+
+**Rationale:**
+- Its 5 V comes from AMS1117 linear regulators ([ProtoSupplies](https://protosupplies.com/product/multi-output-3-3-5v-power-module/)), which do not switch, so it adds no coil whine. The Recom part it replaces is a switching type.
+- The DAC gets its own splitter plug instead of the board's pins: a reviewer says it wants a 1.5 A supply, and the current rating of the board's switch is not stated. A plug also removes the risk of reversed wires.
+
+**Alternatives:** no single board with USB-C in and 5 V, 9/12 V and +/-15 V out was found. DFRobot DFR1015 ($5.30) gives one output at a time and is a switching type.
+
+**Limit:** does not power the Raspberry Pi 5.
