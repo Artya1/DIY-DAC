@@ -253,3 +253,20 @@ _Update 2026-12-14: sourcing checked. Cheapest genuine route is DigiKey: OPA1612
 **Rationale:** Same RP2350 chip and pin layout. The DSPi page does not name the 2 W, so DSPi running on it is expected but not tested. The `DSPi-RP2350` file is the one to load. The onboard light may stay off.
 
 **To check:** whether the board has header pins. Without them, a header has to be soldered on for the jumper wires.
+
+---
+
+## 2026-12-30: Stage 1 bought from AliExpress and Micro Center only
+
+**Decision:** The user goes ahead with stage 1 and buys only from AliExpress and Micro Center. No DigiKey order.
+
+**Consequence (working pick, not ordered):**
+- One USB-C PD to 5.5x2.1 mm power cable from AliExpress replaces the two Adafruit adapters (6032 and 6031). Same job: it asks the charger for 12 V or 9 V. Pick 12 V if the charger lists it, otherwise 9 V. Never 15 V or 20 V: the DAC board takes 9 to 12 V.
+- Jumper wires come from Micro Center (Inland 3-pack, $4.99, includes female-to-female).
+- DigiKey shipping ($4.99) drops out.
+
+**Alternatives:** Adafruit's 9 V and 12 V USB-C cables (5449, 5450) at Micro Center: both pages say "No longer carried".
+
+**To check before ordering:** price, seller rating and centre-positive plug on the power cable listing. It is a commodity part and does not meet the official-store rule.
+
+**Open:** stages 3 and 4 still list DigiKey parts.

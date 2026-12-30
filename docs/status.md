@@ -1,13 +1,13 @@
 # Status
 
-_Last updated: 2026-12-25_
+_Last updated: 2026-12-30_
 
 Phase: build 1, stage 1 (DAC and EQ on the desk). Nothing built or tested yet.
 
 | Item | Status |
 |---|---|
 | Pico 2 W | Have it |
-| Rest of stage 1 (DAC board, USB-C adapters, jumper wires) | User said they were buying it on 2026-12-24. Order not confirmed |
+| Rest of stage 1 (DAC board, USB-C power cable, jumper wires) | To buy, from AliExpress and Micro Center only (2026-12-30) |
 | Resistors, capacitor, splitter, screw terminals | Advice was to hold these until stage 1 passes. Not confirmed whether any were ordered |
 | Stage 2 (USB isolator, optical wiring) | Not ordered |
 | Stage 3 (headphone amp) | Not decided, not ordered |
@@ -17,12 +17,12 @@ Phase: build 1, stage 1 (DAC and EQ on the desk). Nothing built or tested yet.
 
 | | Total |
 |---|---|
-| Stage 1 without the Pico | $54.93 |
-| Full build with the CIRMECH amp | $140.74 |
-| Same, if the separate optical receiver is needed | $148.57 |
-| Full build with the Lusya amp | at least $175 |
+| Stage 1 without the Pico | $48.48 + power cable |
+| Full build with the CIRMECH amp | $134.29 + power cable |
+| Same, if the separate optical receiver is needed | $142.12 + power cable |
+| Full build with the Lusya amp | about $169 + power cable |
 
-The CIRMECH totals include $4.95 for the proposed splitter parts and $4.99 for shipping the held parts separately. Optional OLED and op-amp are not included.
+The power cable price is not known yet: the AliExpress page could not be read. The CIRMECH totals include $4.95 for the proposed splitter parts and $4.99 for shipping the held parts separately. Optional OLED and op-amp are not included.
 
 ## To check
 - Charger label: does it list 9 V or 12 V, at 18 W or more?

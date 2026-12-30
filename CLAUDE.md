@@ -4,7 +4,7 @@ Personal-use USB/TOSLINK DAC + headphone amp, built to beat an Audioengine D1. B
 
 Chain: PC USB -> USB isolator -> Raspberry Pi Pico 2 W running DSPi (USB audio, EQ, volume) -> XF-AUDIO ES9039Q2M DAC board -> RCA out + TPA6120A2 headphone amp (6.35 mm + 3.5 mm; board not decided, see decisions.md). TOSLINK goes to the Pico and is decoded by DSPi. Power: one USB-C cable from the user's charger. No audible hiss or coil whine is a main requirement.
 
-Build 1 goes in four stages, each tested before the next is bought. See decisions.md (2026-12-23).
+Build 1 goes in four stages, each tested before the next is bought. See decisions.md (2026-12-23). Stage 1 parts come from AliExpress and Micro Center only (2026-12-30).
 
 Source of truth:
 - `docs/requirements.md`: requirements
