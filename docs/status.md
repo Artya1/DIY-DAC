@@ -9,7 +9,7 @@ Phase: build 1, stage 1 (DAC and EQ on the desk). Nothing built or tested yet.
 | Pico 2 W | Have it |
 | Rest of stage 1 (DAC board, USB-C power cable, jumper wires) | To buy, from AliExpress and Micro Center only (2026-12-30) |
 | Resistors, capacitor, splitter, screw terminals | Advice was to hold these until stage 1 passes. Not confirmed whether any were ordered |
-| Stage 2 (USB isolator, optical wiring) | Not ordered |
+| Stage 2 (USB isolator, optical wiring) | Isolator to buy with the stage 1 AliExpress order. Optical receiver only if the stage 2 test needs it |
 | Stage 3 (headphone amp) | Not decided, not ordered |
 | Stage 4 (case, jacks, 5 V regulator) | Not ordered |
 

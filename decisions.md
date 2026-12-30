@@ -269,4 +269,6 @@ _Update 2026-12-14: sourcing checked. Cheapest genuine route is DigiKey: OPA1612
 
 **To check before ordering:** price, seller rating and centre-positive plug on the power cable listing. It is a commodity part and does not meet the official-store rule.
 
-**Open:** stages 3 and 4 still list DigiKey parts.
+**Stage 2 brought forward:** the USB isolator ($5.65, AliExpress) goes in the same order, to save a second wait. This is an exception to buying each stage only after the last one passes. The separate optical receiver still waits for the stage 2 voltage test.
+
+**Open:** stages 3 and 4 still list DigiKey parts, and so does the optical receiver.
